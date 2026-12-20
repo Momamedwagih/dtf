@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Delivery Task Force",
+  "short_name": "Delivery TF",
+  "description": "Delivery Task Force — Cairo 3A",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e2a5c",
+  "theme_color": "#0e2a5c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
