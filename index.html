@@ -111,6 +111,21 @@
     try { e.source.postMessage({ dtfAck: 1 }, "*"); } catch (x) {}
     run(); f.src = EXEC_URL + d.dtfNav;
   });
+  // v4.24: جسر الميكروفون — جوجل بتمنع الميكروفون جوه صفحة البرنامج، فالصفحة دي (الأساسية) هي اللي بتسمع وتبعت الكلام للبرنامج
+  var VR = null, vSrc = null, vOn = false;
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || !d.dtfVoice) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, send = function (m) { try { vSrc && vSrc.postMessage(m, "*"); } catch (x) {} };
+    vSrc = e.source;
+    if (d.dtfVoice === "stop") { vOn = false; try { VR && VR.stop(); } catch (x) {} send({ dtfVoiceState: "off" }); return; }
+    if (!SR) { send({ dtfVoiceState: "error", error: "unsupported" }); return; }
+    if (vOn) { send({ dtfVoiceState: "on" }); return; }
+    VR = new SR(); VR.lang = "ar-EG"; VR.continuous = true; VR.interimResults = true; vOn = true;
+    VR.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) send({ dtfVoiceText: ev.results[i][0].transcript, final: ev.results[i].isFinal }); };
+    VR.onerror = function (ev) { if (ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "audio-capture") { vOn = false; send({ dtfVoiceState: "error", error: ev.error }); } };
+    VR.onend = function () { if (vOn) try { VR.start(); } catch (x) {} };
+    try { VR.start(); send({ dtfVoiceState: "on" }); } catch (x) { send({ dtfVoiceState: "error", error: String(x) }); }
+  });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 </script>
 </body>
