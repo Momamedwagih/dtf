@@ -119,6 +119,7 @@
     vSrc = e.source;
     if (d.dtfVoice === "stop") { vOn = false; try { VR && VR.stop(); } catch (x) {} send({ dtfVoiceState: "off" }); return; }
     if (!SR) { send({ dtfVoiceState: "error", error: "unsupported" }); return; }
+    if (d.dtfVoice === "kick") { if (vOn && VR) { try { VR.start(); } catch (x) {} } return; }   // بعد ما القراءة تخلص (الموبايل بيوقف السماع وقت الكلام)
     if (vOn) { send({ dtfVoiceState: "on" }); return; }
     VR = new SR(); VR.lang = "ar-EG"; VR.continuous = true; VR.interimResults = true; vOn = true;
     VR.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) send({ dtfVoiceText: ev.results[i][0].transcript, final: ev.results[i].isFinal }); };
