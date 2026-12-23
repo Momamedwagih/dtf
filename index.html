@@ -111,6 +111,14 @@
     try { e.source.postMessage({ dtfAck: 1 }, "*"); } catch (x) {}
     run(); f.src = EXEC_URL + d.dtfNav;
   });
+  // v4.29: أزرار النافذة (ملء الشاشة / تصغير / إغلاق) من جوه البرنامج
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || !d.dtfWin) return;
+    var fs = document.fullscreenElement, ack = function () { try { e.source.postMessage({ dtfWinAck: 1 }, "*"); } catch (x) {} };
+    if (d.dtfWin === "full") { try { fs ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (x) {} ack(); }
+    else if (d.dtfWin === "min") { if (fs) try { document.exitFullscreen(); } catch (x) {} }          // المتصفح مايقدرش يصغّر النافذة — البرنامج بيوضح للمستخدم
+    else if (d.dtfWin === "close") { try { window.close(); } catch (x) {} }
+  });
   // v4.24: جسر الميكروفون — جوجل بتمنع الميكروفون جوه صفحة البرنامج، فالصفحة دي (الأساسية) هي اللي بتسمع وتبعت الكلام للبرنامج
   var VR = null, vSrc = null, vOn = false;
   window.addEventListener("message", function (e) {
