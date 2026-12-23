@@ -122,7 +122,7 @@
     if (vOn) { send({ dtfVoiceState: "on" }); return; }
     VR = new SR(); VR.lang = "ar-EG"; VR.continuous = true; VR.interimResults = true; vOn = true;
     VR.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) send({ dtfVoiceText: ev.results[i][0].transcript, final: ev.results[i].isFinal }); };
-    VR.onerror = function (ev) { if (ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "audio-capture") { vOn = false; send({ dtfVoiceState: "error", error: ev.error }); } };
+    VR.onerror = function (ev) { if (ev.error === "no-speech" || ev.error === "aborted") return; if (ev.error !== "network") vOn = false; send({ dtfVoiceState: "error", error: ev.error }); };
     VR.onend = function () { if (vOn) try { VR.start(); } catch (x) {} };
     try { VR.start(); send({ dtfVoiceState: "on" }); } catch (x) { send({ dtfVoiceState: "error", error: String(x) }); }
   });
