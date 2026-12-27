@@ -132,7 +132,7 @@
     </g>
   </svg>
 </div>
-<iframe id="app" title="Delivery Task Force" allow="clipboard-write; fullscreen; microphone; autoplay"></iframe>
+<iframe id="app" title="Delivery Task Force" allow="clipboard-write; fullscreen; microphone; camera; autoplay"></iframe>
 <script>
   // ⚙️ حط هنا رابط الـ Web app بتاعك (اللي آخره /exec)
   var EXEC_URL = "https://script.google.com/macros/s/AKfycbzKH4IHTqUtlwUtM5wwIEwChjkkAAOM-mRGE5Wm4yv21C8hmsJac0526f56etWHlry44A/exec";
@@ -210,7 +210,7 @@
   }
   // طلب فتح صفحة من لوحة التحكم أو زرار البيت: بنفتحها جوه نفس النافذة
   window.addEventListener("message", function (e) {
-    var d = e.data; if (!d || typeof d.dtfNav !== "string" || !/^(\?page=[a-z]+)?$/.test(d.dtfNav) || EXEC_URL.indexOf("/exec") < 0) return;
+    var d = e.data; if (!d || typeof d.dtfNav !== "string" || !/^(\?page=[a-z]+(&code=[\w.\/+-]{1,40})?)?$/.test(d.dtfNav) || EXEC_URL.indexOf("/exec") < 0) return;
     try { e.source.postMessage({ dtfAck: 1 }, "*"); } catch (x) {}
     go(d.dtfNav);
   });
@@ -237,6 +237,40 @@
     VR.onerror = function (ev) { if (ev.error === "no-speech" || ev.error === "aborted") return; if (ev.error !== "network") vOn = false; send({ dtfVoiceState: "error", error: ev.error }); };
     VR.onend = function () { if (vOn) try { VR.start(); } catch (x) {} };
     try { VR.start(); send({ dtfVoiceState: "on" }); } catch (x) { send({ dtfVoiceState: "error", error: String(x) }); }
+  });
+  // v4.64: جسر الكاميرا — جوجل بتمنع الكاميرا جوه صفحة البرنامج، فالصفحة دي (الأساسية) هي اللي بتفتح الكاميرا وتقرا QR وتبعت الكود للبرنامج
+  var CAM = null;
+  function camStop() { if (!CAM) return; CAM.on = false; try { CAM.st && CAM.st.getTracks().forEach(function (t) { t.stop(); }); } catch (x) {} CAM.el.remove(); CAM = null; }
+  function jsqrLoad() { return new Promise(function (ok, no) { if (window.jsQR) return ok(); var s = document.createElement("script"); s.src = "jsQR.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || !d.dtfScan) return;
+    var src = e.source, send = function (m) { try { src && src.postMessage(m, "*"); } catch (x) {} };
+    if (d.dtfScan === "stop") { camStop(); return; }
+    if (CAM || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { if (!CAM) send({ dtfScanState: "error", error: "unsupported" }); return; }
+    var el = document.createElement("div");
+    el.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:#000;display:flex;flex-direction:column;font-family:Tahoma,Arial,sans-serif";
+    el.innerHTML = '<video playsinline muted autoplay style="flex:1;width:100%;object-fit:cover"></video>'
+      + '<div style="position:absolute;top:50%;left:50%;width:66vw;height:66vw;max-width:330px;max-height:330px;transform:translate(-50%,-56%);border:3px solid #22c55e;border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.5)"></div>'
+      + '<p style="position:absolute;bottom:96px;left:0;right:0;margin:0;text-align:center;color:#fff;font-weight:700;font-size:16px;direction:rtl">وجّه الكاميرا على QR كارت الصنف</p>'
+      + '<button type="button" style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);height:52px;padding:0 32px;border-radius:14px;border:0;background:#fff;font-weight:800;font-size:16px">إلغاء</button>';
+    document.body.appendChild(el);
+    var v = el.querySelector("video"), cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true }), det = null;
+    CAM = { el: el, on: true, st: null };
+    el.querySelector("button").onclick = function () { camStop(); send({ dtfScanState: "cancel" }); };
+    try { if ("BarcodeDetector" in window) det = new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] }); } catch (x) { det = null; }
+    var hit = function (t) { if (!CAM) return; play([880, 1320]); if (navigator.vibrate) navigator.vibrate(80); camStop(); send({ dtfScanResult: String(t) }); };
+    var loop = function () {
+      if (!CAM || !CAM.on) return;
+      if (v.readyState < 2) { requestAnimationFrame(loop); return; }
+      if (det) { det.detect(v).then(function (b) { if (b && b.length) hit(b[0].rawValue); else requestAnimationFrame(loop); }).catch(function () { setTimeout(loop, 200); }); return; }
+      if (window.jsQR) { var w = Math.min(v.videoWidth, 720), h = Math.round(v.videoHeight * w / v.videoWidth); cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h);
+        var r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "dontInvert" }); if (r && r.data) { hit(r.data); return; } }
+      setTimeout(loop, 120);
+    };
+    (det ? Promise.resolve() : jsqrLoad()).catch(function () {}).then(function () { return navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false }); })
+      .then(function (st) { if (!CAM) { st.getTracks().forEach(function (t) { t.stop(); }); return; } CAM.st = st; v.srcObject = st; return v.play(); })
+      .then(function () { send({ dtfScanState: "on" }); loop(); })
+      .catch(function (x) { camStop(); send({ dtfScanState: "error", error: (x && x.name) || String(x) }); });
   });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 </script>

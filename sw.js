@@ -1,5 +1,5 @@
 // بيحفظ شاشة التشغيل بس على الجهاز علشان تفتح من غير نت — مابيخزنش أي بيانات من البرنامج
-var CACHE = "dtf-launcher-1", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "mwh.webp"];
+var CACHE = "dtf-launcher-2", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "mwh.webp"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf("dtf-launcher") === 0 && x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
