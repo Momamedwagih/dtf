@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تثبيت Supply Chain Pyramid</title>
+<meta name="description" content="تثبيت برنامج Supply Chain Pyramid على الموبايل أو الكمبيوتر">
+<meta name="theme-color" content="#0e2a5c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Supply Chain Pyramid — تثبيت البرنامج"><meta property="og:description" content="اضغط الرابط واضغط تثبيت"><meta property="og:image" content="icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Cairo,Tahoma,sans-serif;color:#15233f;background:#eef2f8}
+.top{background:radial-gradient(900px 400px at 70% 0,#1b4f9c,#0a2250 60%,#061433);color:#fff;padding:26px 18px 90px;text-align:center;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 0 95%,rgba(79,209,255,.08) 95%) 0 0/100% 28px,linear-gradient(90deg,transparent 0 95%,rgba(79,209,255,.08) 95%) 0 0/28px 100%;pointer-events:none}
+.top b{font:900 clamp(18px,4vw,26px) Orbitron,sans-serif;letter-spacing:3px;background:linear-gradient(90deg,#fff,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:4px 0 0;color:#cfe0f7;font-size:14px}
+.card{position:relative;z-index:2;max-width:760px;margin:-70px auto 0;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(10,34,80,.18);padding:22px}
+.app{display:flex;gap:18px;align-items:center}.app img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 20px rgba(0,0,0,.2);flex:none}
+.app h1{margin:0;font-size:24px;line-height:1.2}.app .dev{color:#1a7f4b;font-weight:700;font-size:14px;direction:ltr;text-align:right}.app .cat{color:#667;font-size:13px}
+.facts{display:flex;justify-content:space-around;text-align:center;margin:18px 0;border-block:1px solid #e6eaf2;padding:10px 0}.facts div{font-size:12px;color:#667}.facts b{display:block;font-size:16px;color:#15233f}
+.inst{width:100%;min-height:54px;border:0;border-radius:14px;background:#1a7f4b;color:#fff;font:800 19px Cairo,sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:transform .1s}
+.inst:active{transform:scale(.98)}.inst[disabled]{opacity:.75;cursor:default}.inst .bar{position:absolute;inset:auto 0 0 0;height:5px;background:#f5c542;width:0;transition:width 2.4s ease}
+.inst.open{background:#1b4f9c}.note{font-size:13px;color:#5d677c;margin-top:8px;text-align:center;min-height:20px}
+.steps{display:none;margin-top:14px;background:#f5f8fd;border:1px dashed #b8c6de;border-radius:14px;padding:12px 16px}.steps.on{display:block}.steps h3{margin:0 0 6px;font-size:16px}.steps ol{margin:0;padding-right:20px}.steps li{margin:4px 0}.steps .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#1b4f9c;color:#fff;font-size:14px;vertical-align:middle}
+h2{font-size:17px;margin:18px 0 8px}.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.shots img{height:220px;border-radius:12px;border:1px solid #dde3ee;scroll-snap-align:start}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.feat div{background:#f5f8fd;border-radius:12px;padding:8px 10px;font-size:14px}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}.share button,.share a{border:1px solid #cfd8e6;background:#fff;border-radius:12px;min-height:44px;padding:0 14px;font:700 14px Cairo,sans-serif;color:#15233f;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#qr{padding:8px;background:#fff;border:1px solid #e6eaf2;border-radius:12px;width:fit-content}
+.qrw{display:none;gap:14px;align-items:center;margin-top:8px}.qrw.on{display:flex}.qrw p{margin:0;font-size:14px;color:#5d677c}
+footer{text-align:center;color:#8592a8;font-size:13px;padding:22px 10px 30px}footer b{font-family:Orbitron,sans-serif;letter-spacing:2px;color:#1b4f9c;direction:ltr;display:block}
+</style></head><body>
+<div class="top"><b>SUPPLY CHAIN PYRAMID</b><p>Cairo 3A · PYRAMID POULTRY</p></div>
+<main class="card">
+  <div class="app"><img src="icon-512.png" alt="أيقونة البرنامج"><div><h1>Supply Chain Pyramid</h1><div class="dev">MWH NEXT LEVEL</div><div class="cat">أعمال · سلاسل الإمداد · للموظفين فقط</div></div></div>
+  <div class="facts"><div><b>أقل من 1 MB</b>الحجم</div><div><b>مجاني</b>للموظفين</div><div><b>Android · iPhone · PC</b>الأجهزة</div></div>
+  <button class="inst" id="inst" type="button"><span id="instT">تثبيت</span><i class="bar" id="bar"></i></button>
+  <div class="note" id="note"></div>
+  <div class="steps" id="sIos"><h3>التثبيت على الآيفون</h3><ol><li>افتح الرابط ده من <b>Safari</b>.</li><li>اضغط زرار المشاركة <span class="ic">⬆</span> تحت.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> (Add to Home Screen).</li><li>اضغط <b>إضافة</b> — الأيقونة هتظهر على الشاشة.</li></ol></div>
+  <div class="steps" id="sApp"><h3>افتح الرابط في المتصفح الأول</h3><ol><li>انت فاتح الرابط من جوه واتساب أو فيسبوك، والتثبيت مابيشتغلش من هنا.</li><li>اضغط النقط الثلاث ⋮ فوق واختار <b>«فتح في Chrome»</b> (على الآيفون: <b>فتح في Safari</b>).</li><li>اضغط <b>تثبيت</b> من هناك.</li></ol></div>
+  <div class="steps" id="sMan"><h3>لو زرار التثبيت ماظهرش</h3><ol><li><b>Chrome على الموبايل:</b> النقط الثلاث ⋮ ← <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</li><li><b>Chrome أو Edge على الكمبيوتر:</b> أيقونة التثبيت <span class="ic">⊕</span> في آخر شريط العنوان ← <b>تثبيت</b>.</li></ol></div>
+  <h2>صور من البرنامج</h2><div class="shots"><img src="shot-wide.webp" alt="شاشة الدخول"><img src="shot-wide2.webp" alt="لوحة التحكم"><img src="shot-phone.webp" alt="الدخول من الموبايل"></div>
+  <h2>في البرنامج</h2><div class="feat"><div>🚚 الساحة والتحميل والتوزيع</div><div>⚖️ الميزان والجودة</div><div>🏭 المخازن ويومية السادات</div><div>🚢 ميناء دمياط والإفراج</div><div>🔔 إشعارات وتقارير لحظية</div><div>🔒 دخول باسم مستخدم ورقم سري</div></div>
+  <h2>شارك الرابط</h2>
+  <div class="share"><button type="button" id="cp">📋 نسخ الرابط</button><a id="wa" target="_blank" rel="noopener">واتساب</a></div>
+  <div class="qrw" id="qrw"><div id="qr"></div><p>صوّر الكود بكاميرا الموبايل عشان تفتح صفحة التثبيت عليه.</p></div>
+</main>
+<footer>للدعم الفني: 01288824999 · واتساب 01004584321<b>MWH NEXT LEVEL</b></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},ua=navigator.userAgent,ev=null,
+      ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+      inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|\bwv\)/i.test(ua),
+      mob=/Android|iPhone|iPad|iPod/i.test(ua)||ios,
+      here=location.href.split("#")[0].split("?")[0],app=new URL("./",here).href,
+      standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+  function snd(f){try{var a=new (window.AudioContext||window.webkitAudioContext)(),t=a.currentTime;f.forEach(function(x,i){var o=a.createOscillator(),g=a.createGain();o.frequency.value=x;g.gain.setValueAtTime(.001,t+i*.1);g.gain.exponentialRampToValueAtTime(.12,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.22);o.connect(g).connect(a.destination);o.start(t+i*.1);o.stop(t+i*.1+.25)})}catch(e){}}
+  function opened(){$("inst").classList.add("open");$("instT").textContent="فتح البرنامج";$("note").textContent="البرنامج متثبت على الجهاز ✓";$("inst").onclick=function(){location.href=app}}
+  function done(){$("bar").style.width="100%";$("instT").textContent="جاري التثبيت…";setTimeout(function(){snd([523,659,784,1047]);$("instT").textContent="اتثبت ✓";$("note").textContent="هتلاقي أيقونة «SC Pyramid» على الشاشة الرئيسية / سطح المكتب";setTimeout(opened,1800)},2500)}
+  if(standalone){location.replace(app);return}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;$("note").textContent="جاهز للتثبيت — اضغط الزرار";$("sMan").classList.remove("on")});
+  window.addEventListener("appinstalled",function(){done()});
+  $("inst").onclick=function(){
+    if(ev){ev.prompt();ev.userChoice.then(function(c){if(c.outcome!=="accepted")$("note").textContent="اتلغى التثبيت — تقدر تضغط تاني في أي وقت";ev=null})}
+    else if(inApp){$("sApp").classList.add("on");$("sApp").scrollIntoView({behavior:"smooth"});if(/Android/i.test(ua))location.href="intent://"+here.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+    else if(ios){$("sIos").classList.add("on");$("sIos").scrollIntoView({behavior:"smooth"})}
+    else{$("sMan").classList.add("on");$("sMan").scrollIntoView({behavior:"smooth"})}
+  };
+  if(inApp)$("sApp").classList.add("on");else if(ios){$("sIos").classList.add("on");$("note").textContent="على الآيفون التثبيت من Safari — الخطوات تحت"}
+  else setTimeout(function(){if(!ev)$("note").textContent="لو البرنامج متثبت قبل كده افتحه من أيقونته، أو شوف الخطوات تحت"},2500);
+  if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length)opened()}).catch(function(){});
+  $("cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(here):Promise.reject()).then(function(){$("cp").textContent="✓ اتنسخ"},function(){prompt("انسخ الرابط:",here)})};
+  $("wa").href="https://wa.me/?text="+encodeURIComponent("نزّل برنامج Supply Chain Pyramid على موبايلك من هنا 👇\n"+here);
+  if(!mob&&window.QRCode){$("qrw").classList.add("on");new QRCode($("qr"),{text:here,width:132,height:132,colorDark:"#0e2a5c"})}
+})();
+</script>
+</body></html>
